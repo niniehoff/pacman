@@ -1,0 +1,90 @@
+[gd_scene load_steps=11 format=3 uid="uid://v212yparvlbh"]
+
+[ext_resource type="Texture2D" uid="uid://ma1wl35pmafe" path="res://pacman.png" id="1_xv0j0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hf5wl"]
+atlas = ExtResource("1_xv0j0")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q8msc"]
+atlas = ExtResource("1_xv0j0")
+region = Rect2(16, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7bb8f"]
+atlas = ExtResource("1_xv0j0")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hwc4f"]
+atlas = ExtResource("1_xv0j0")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_riore"]
+atlas = ExtResource("1_xv0j0")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_50c4b"]
+atlas = ExtResource("1_xv0j0")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rgmma"]
+atlas = ExtResource("1_xv0j0")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ss3or"]
+atlas = ExtResource("1_xv0j0")
+region = Rect2(16, 32, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wxsu3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hf5wl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q8msc")
+}],
+"loop": true,
+"name": &"down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7bb8f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hwc4f")
+}],
+"loop": true,
+"name": &"left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_riore")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_50c4b")
+}],
+"loop": true,
+"name": &"right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rgmma")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ss3or")
+}],
+"loop": true,
+"name": &"up",
+"speed": 5.0
+}]
+
+[node name="pacman" type="Area2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_wxsu3")
+animation = &"down"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
